@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>PARANORMAL: THE LAST SIGNAL</title>
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>PARANORMAL: THE LAST SIGNAL V2</title><meta name="theme-color" content="#6d00c7"><meta name="description" content="PARANORMAL: THE LAST SIGNAL V2 — horror survival game by CC DEVELOPER."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{--a:#7cf5d4}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,sans-serif;color:#cfe;touch-action:none}
@@ -485,4 +485,4 @@ for(let i=ei;i<ENT3.length;i++)ENT3[i].visible=false;TR3.render(SC,CM)}
 const _r2=render;render=function(){if(S.v3&&window.THREE){if(!SC)b3();TR3.domElement.style.display='block';X.clearRect(0,0,W,H);r3();hud()}else{if(TR3)TR3.domElement.style.display='none';_r2()}};
 $('rs').insertAdjacentHTML('beforebegin','<br>Tampilan <select id="v3"><option value="0">2D</option><option value="1">3D (beta)</option></select><br>');$('v3').value=S.v3?1:0;$('v3').onchange=e=>{S.v3=+e.target.value;sv();if(S.v3&&!window.THREE)msg('Three.js belum termuat (butuh internet), tetap 2D',4);else if(S.v3&&(st=='play'||st=='pause'))b3()};
 $('dn').textContent=S.done;requestAnimationFrame(loop);
-</script></body></html>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("PWA offline setup:",err)));}</script></body></html>
