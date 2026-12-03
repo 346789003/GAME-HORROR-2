@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#260044"/><stop offset="1" stop-color="#030006"/></linearGradient><radialGradient id="moon"><stop stop-color="#fff"/><stop offset=".65" stop-color="#d7aaff"/><stop offset="1" stop-color="#8c19ff"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="512" height="512" rx="104" fill="url(#bg)"/><circle cx="256" cy="178" r="115" fill="url(#moon)" filter="url(#glow)"/>
+<path d="M48 335 120 260 165 305 220 220 280 292 340 235 465 350V460H48Z" fill="#08020e" stroke="#a43cff" stroke-width="8"/>
+<path d="M130 360V278L256 202 382 278V420H130Z" fill="#10051a" stroke="#d59aff" stroke-width="8"/>
+<path d="M218 420V326Q256 286 294 326V420" fill="#030006" stroke="#a43cff" stroke-width="7"/>
+<path d="M224 344 244 334 248 360 224 360ZM264 334 286 344 286 360 264 360Z" fill="#e7caff" filter="url(#glow)"/>
+<path d="M78 420Q98 365 120 420M390 420Q416 350 442 420" fill="none" stroke="#6d16a5" stroke-width="10"/>
+<text x="256" y="468" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="42" font-weight="900" letter-spacing="3">V2</text>
+</svg>
