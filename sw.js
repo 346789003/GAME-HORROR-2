@@ -1,4 +1,4 @@
-const CACHE_NAME = "paranormal-v2-shell";
+const CACHE_NAME = "paranormal-v2-shell-2";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
