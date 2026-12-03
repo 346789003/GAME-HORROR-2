@@ -485,4 +485,22 @@ for(let i=ei;i<ENT3.length;i++)ENT3[i].visible=false;TR3.render(SC,CM)}
 const _r2=render;render=function(){if(S.v3&&window.THREE){if(!SC)b3();TR3.domElement.style.display='block';X.clearRect(0,0,W,H);r3();hud()}else{if(TR3)TR3.domElement.style.display='none';_r2()}};
 $('rs').insertAdjacentHTML('beforebegin','<br>Tampilan <select id="v3"><option value="0">2D</option><option value="1">3D (beta)</option></select><br>');$('v3').value=S.v3?1:0;$('v3').onchange=e=>{S.v3=+e.target.value;sv();if(S.v3&&!window.THREE)msg('Three.js belum termuat (butuh internet), tetap 2D',4);else if(S.v3&&(st=='play'||st=='pause'))b3()};
 $('dn').textContent=S.done;requestAnimationFrame(loop);
-</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("PWA offline setup:",err)));}</script></body></html>
+</script><script>
+async function lockGameLandscape(){
+  try{
+    if(screen.orientation && screen.orientation.lock){
+      await screen.orientation.lock("landscape");
+    }
+  }catch(err){
+    console.info("Landscape lock unavailable; use installed app or rotate device.",err);
+  }
+}
+window.addEventListener("load",()=>{
+  lockGameLandscape();
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("PWA offline setup:",err));
+  }
+});
+document.addEventListener("pointerdown",()=>lockGameLandscape(),{once:true});
+document.addEventListener("fullscreenchange",()=>{if(document.fullscreenElement)lockGameLandscape()});
+</script></body></html>
