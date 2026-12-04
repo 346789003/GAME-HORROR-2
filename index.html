@@ -254,7 +254,7 @@ const $=id=>document.getElementById(id);function say(t,d=2600){$('msg').textCont
 function end(t){done=true;$('endText').textContent=t;$('ending').style.display='flex'}
 function interact(){if(!started||done)return;const dir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);const ray=new THREE.Raycaster(camera.position,dir,0,3.2);const hits=ray.intersectObjects([panel,radio,door,stairs],false);if(!hits.length)return;const o=hits[0].object;
 if(o===stairs){activeFloor=(activeFloor+1)%3;camera.position.y=1.65+activeFloor*FLOOR_STEP;enemy.position.y=activeFloor*FLOOR_STEP;say('Kamu berpindah ke Lantai '+(activeFloor+1)+'.');objective('Jelajahi rumah dan cari jalan keluar.');return}
-if(o===panel&&!powered){powered=true;red.intensity=.25;objective('Ikuti sinyal radio ke ruang transmisi.');say('Panel aktif. Sebuah sinyal mulai terdengar.')}
+if(o===panel&&!powered){powered=true;panelLamp.intensity=.25;objective('Ikuti sinyal radio ke ruang transmisi.');say('Panel aktif. Sebuah sinyal mulai terdengar.')}
 else if(o===radio&&!powered)say('Radio belum mendapat daya.');
 else if(o===radio&&powered){say('TRANSMISI: "Kau terlambat... aku sudah di belakangmu."');objective('Temukan pintu ruang transmisi di ujung lorong.');state='hunt'}
 else if(o===door&&!powered)say('Pintu terkunci. Cari panel listrik.');
