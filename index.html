@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#080d12"><meta name="description" content="THE SILENT FREQUENCY — psychological horror by CC DEVELOPER.">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>THE SILENT FREQUENCY v0.2 | CC DEVELOPER</title>
+<title>THE SILENT FREQUENCY v0.3 | CC DEVELOPER</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05090d;color:#e5f2f5;font-family:system-ui,Arial;touch-action:none}canvas{display:block}
 #game{position:fixed;inset:0}#shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 32%,#000b 100%)}
@@ -31,9 +31,9 @@ button{border:1px solid #b9e3eb;background:#b9e3eb;color:#071016;padding:13px 18
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 </head><body>
 <div id="game"></div><div id="shade"></div>
-<div id="hud"><div id="brand">CC DEVELOPER / THE SILENT FREQUENCY v0.2</div><div id="objective">OBJECTIVE<br><span id="obj">Temukan panel listrik di ruang kontrol.</span></div><div id="battery">FLASHLIGHT <span id="pct">100%</span><div id="bar"><div id="fill"></div></div></div><div id="dot"></div><div id="prompt"></div><div id="msg"></div></div>
+<div id="hud"><div id="brand">CC DEVELOPER / THE SILENT FREQUENCY v0.3</div><div id="objective">OBJECTIVE<br><span id="obj">Temukan panel listrik di lantai pertama.</span></div><div id="battery">FLASHLIGHT <span id="pct">100%</span><div id="bar"><div id="fill"></div></div></div><div id="dot"></div><div id="prompt"></div><div id="msg"></div></div>
 <div id="touch"><div id="look"></div><div id="joy"><div id="knob"></div></div><button class="act" id="use">USE</button><button class="act" id="light">LIGHT</button></div>
-<div id="menu"><div id="card"><h1>THE SILENT<br>FREQUENCY</h1><div class="sub">A PSYCHOLOGICAL HORROR EXPERIENCE</div><p>Stasiun Frekuensi 09 telah ditutup selama bertahun-tahun. Malam ini, sebuah sinyal memanggilmu kembali.</p><p style="font-size:11px;color:#8faab1">Android: joystick kiri untuk bergerak, geser sisi kanan untuk melihat. PC: WASD + mouse, E untuk interaksi, F untuk senter.</p><button id="start">MULAI EKSPLORASI</button></div></div>
+<div id="menu"><div id="card"><h1>THE SILENT<br>FREQUENCY</h1><div class="sub">A PSYCHOLOGICAL HORROR EXPERIENCE</div><p>Rumah tua tiga lantai ini menyimpan sinyal yang seharusnya tidak pernah terdengar. Jelajahi setiap lantai dan temukan sumbernya.</p><p style="font-size:11px;color:#8faab1">Android: joystick kiri untuk bergerak, geser sisi kanan untuk melihat. PC: WASD + mouse, E untuk interaksi, F untuk senter.</p><button id="start">MULAI EKSPLORASI</button></div></div>
 <div id="ending"><div><h1>SIGNAL LOST</h1><p id="endText">Demo selesai.</p><button onclick="location.reload()">ULANGI</button></div></div>
 <script>
 (()=>{const root=document.querySelector('#game');if(!window.THREE){root.innerHTML='<p style="padding:25px">Three.js gagal dimuat. Periksa koneksi internet lalu muat ulang.</p>';return}
@@ -175,77 +175,103 @@ function mkBell(){const g=G(),w=wood(),p=G();p.position.y=3.2;g.add(p,P(bx(.25,3
  p.add(P(cy(.18,.75,1.1,14),gold(),0,-.75,0),P(sp(.12,8),AS_dark(),0,-1.3,0));g.userData.tick=t=>{p.rotation.z=Math.sin(t*1.4)*.35};return g}
 // ===== END ASSET PACK =====
 
-const wall=mat(0x333b3e),floor=mat(0x20292d),metal=mat(0x46545a,.55,.45),dark=mat(0x11191d),yellow=mat(0x8b6a2d);
-function block(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
-block(24,.3,30,0,-.18,-3,floor);block(24,.3,30,0,4,-3,wall);block(.35,4,30,-12,1.8,-3,wall);block(.35,4,30,12,1.8,-3,wall);block(24,4,.35,0,1.8,-18,wall);block(24,4,.35,0,1.8,12,wall);
-for(const z of [-12,-6,0,6]){block(7,.22,.25,-8.5,1.8,z,wall);block(7,.22,.25,8.5,1.8,z,wall)}
-for(let z=-16;z<11;z+=4)block(24,.22,.28,0,3.75,z,metal);
-for(const x of [-4.5,4.5]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,26,10),metal);p.rotation.x=Math.PI/2;p.position.set(x,3.25,-3);scene.add(p)}
-for(const [x,z] of [[-8,-3],[8,-9],[-9,4],[9,1]]){block(1.3,1.5,1.1,x,.75,z,dark);block(1.34,.08,1.14,x,1.53,z,metal)}
-for(let i=0;i<5;i++){block(.8,2,.65,-10,1,-14+i*2,metal);block(.82,.04,.68,-10,1.4,-14+i*2,yellow)}
-const door=block(2.2,3,.18,0,1.5,-16.8,metal),panel=block(.55,.8,.12,-2,1.2,-9,dark),radio=block(.65,.35,.38,2,1.1,-14,metal);
-const red=new THREE.PointLight(0xb51e18,2,5);red.position.set(-2,2.3,-9);scene.add(red);const blue=new THREE.PointLight(0x3b8294,1.5,6);blue.position.set(2,2.6,-14);scene.add(blue);
-const enemy=new THREE.Group();scene.add(enemy);const body=new THREE.Mesh(new THREE.CapsuleGeometry(.38,1.25,5,8),mat(0x080b0d));body.position.y=1.05;enemy.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.32,12,10),mat(0x020405));head.position.y=1.9;enemy.add(head);
-const eyes=mat(0x9e2420,.4);for(const x of [-.13,.13]){const e=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),eyes);e.position.set(x,1.94,-.285);enemy.add(e)}
-enemy.position.set(5,0,-13);
-// Asset pack props adapted from Paket Aset Horor 3D; arranged for this station level.
-const assetTicks=[];
-const assetRoot=new THREE.Group();scene.add(assetRoot);
-function placeAsset(obj,x,y,z,s=1,ry=0){
-  obj.position.set(x,y,z);obj.scale.setScalar(s);obj.rotation.y=ry;assetRoot.add(obj);
-  if(obj.userData.tick)assetTicks.push(obj.userData.tick);
-  return obj;
-}
-placeAsset(mkDoor(),-8,0,-17.45,.8,0);
-placeAsset(mkCandelabra(),-9,0,-8,.75,0);
-placeAsset(mkLantern(),9,0,-8,.8,0);
-placeAsset(mkDoll(),-8,0,2,.65,0);
-placeAsset(mkChest(),-5,0,-4,.8,0);
-placeAsset(mkChair(),7,0,2,.8,-.6);
-placeAsset(mkSkull(),-9,0,7,.65,0);
-placeAsset(mkPortrait(),-11.55,0,-5,.75,Math.PI/2);
-placeAsset(mkBed(),-8,0,-12,.72,0);
-placeAsset(mkWardrobe(),8,0,-12,.75,0);
-placeAsset(mkSofa(),8,0,7,.7,Math.PI);
-placeAsset(mkPiano(),-5,0,7,.75,-Math.PI/2);
-placeAsset(mkClock(),5,0,-3,.8,0);
-placeAsset(mkMirror(),11.55,0,4,.8,Math.PI/2);
-placeAsset(mkBarrel(),-10,0,10,.8,0);
-placeAsset(mkCauldron(),3,0,9,.75,0);
-placeAsset(mkBathtub(),0,0,8,.7,0);
-placeAsset(mkCross(),10,0,9,.8,0);
-placeAsset(mkBattery(),0,0,-3,.8,0);
-placeAsset(mkAmulet(),2,0,-6,.75,0);
-placeAsset(mkCrib(),-3,0,9,.75,0);
-placeAsset(mkTV(),-2,0,4,.75,0);
-placeAsset(mkBell(),-10,0,-12,.7,0);
-placeAsset(mkKey(0),-1,0,-5,.55,0);
-placeAsset(mkGhost(0),-7,0,-7,.8,0);
-placeAsset(mkGhost(1),7,0,-6,.75,Math.PI);
-placeAsset(mkGhost(2),0,0,-12,.8,0);
+// ===== PETA RUMAH HANTU 3 LANTAI =====
+const LAY=[[0,0,12,12],[12,0,10,8],[22,0,12,12],[12,8,10,4],[0,12,12,10],[12,12,10,10],[22,12,12,10],[0,22,34,4],[34,0,4,20],[34,20,4,6]];
+const FL=[
+ {n:'Lantai 1',w:0x4a423a,lc:0xffa860,names:['Aula','Dapur','Perpustakaan','Lorong','Kamar Tidur','Ruang Makan','Ruang Ritual','Lorong Panjang','Lorong Timur','Tangga'],cols:[0x2b2018,0x22282a,0x2a1d14,0x1c1c20,0x261a22,0x2a2320,0x1a0e0e,0x18181c,0x1c1c20,0x222222]},
+ {n:'Lantai 2',w:0x3f3a48,lc:0x8090ff,names:['Kamar Utama','Kamar Anak','Ruang Kerja','Lorong Atas','Kamar Tamu','Ruang Cermin','Kapel Kecil','Lorong Panjang','Lorong Timur','Tangga'],cols:[0x241c2a,0x1c2630,0x2a2418,0x1a1a22,0x20202c,0x1a2a2e,0x2a2030,0x16161c,0x1a1a22,0x222222]},
+ {n:'Lantai 3',w:0x363a36,lc:0x70ffb0,names:['Gudang','Ruang Boneka','Ruang Lonceng','Lorong Loteng','Ruang Jahit','Ruang Rahasia','Altar Terlarang','Lorong Panjang','Lorong Timur','Tangga'],cols:[0x241f18,0x2e2224,0x1e2420,0x181c18,0x2a2418,0x142020,0x200c14,0x14181a,0x181c18,0x222222]}];
+const DOORS0=[[12,4,'v'],[12,10,'v'],[22,10,'v'],[6,12,'h'],[17,12,'h'],[17,8,'h'],[12,17,'v'],[22,17,'v'],[6,22,'h'],[17,22,'h'],[28,22,'h'],[34,6,'v'],[34,17,'v'],[34,24,'v'],[36,20,'h']];
+const KEYP=[[16.5,17],[28,6],[17,17]],GHP=[[28,17],[17,18],[28,17]];
+function mkMap(v){const out=G(),ticks=[],H=3.2,Tk=.3,SH=H+.4+(v==0?3:0),fs=v==0?[0,1,2]:[v-1];
+ fs.forEach(f=>{const F=FL[f],fg=G(),wm=M(F.w),seen=new Set(),doors=f==0?DOORS0.concat([[6,0,'h']]):DOORS0;fg.position.y=v==0?f*SH:0;out.add(fg);
+  LAY.forEach((r,i)=>{if(i==9&&f>0)return;fg.add(P(new T.PlaneGeometry(r[2]-.02,r[3]-.02),M(F.cols[i],{roughness:1}),r[0]+r[2]/2,.01,r[1]+r[3]/2).rotateX(-PI/2))});
+  const seg=(x1,z1,x2,z2)=>{const k=[x1,z1,x2,z2].join();if(seen.has(k))return;seen.add(k);
+   const hor=z1==z2,a=hor?x1:z1,b=hor?x2:z2,c=hor?z1:x1,
+   ds=doors.filter(d=>hor?(d[2]=='h'&&d[1]==c&&d[0]>a&&d[0]<b):(d[2]=='v'&&d[0]==c&&d[1]>a&&d[1]<b)).map(d=>hor?d[0]:d[1]).sort((p,q)=>p-q);
+   const put=(u,w)=>{if(w-u<.01)return;const m=(u+w)/2,l=w-u;fg.add(hor?P(bx(l,H,Tk),wm,m,H/2,c):P(bx(Tk,H,l),wm,c,H/2,m))};let s=a;
+   ds.forEach(d=>{put(s,d-1.2);s=d+1.2;fg.add(hor?P(bx(2.4,.8,Tk),wm,d,H-.4,c):P(bx(Tk,.8,2.4),wm,c,H-.4,d))});put(s,b)};
+  LAY.forEach(r=>{const[x,z,w,d]=r;seg(x,z,x+w,z);seg(x,z+d,x+w,z+d);seg(x,z,x,z+d);seg(x+w,z,x+w,z+d)});
+  if(f<2){const N=12,sh=SH/N;for(let k=0;k<N;k++)fg.add(P(bx(3.4,(k+1)*sh,.5),M(0x3a3430),36,(k+1)*sh/2,25.75-k*.5))}
+  const wl=new T.PointLight(F.lc,1.3,20);wl.position.set(17,2.8,11);fg.add(wl);
+  const at=(o,x,z,s=1,ry=0,y=0)=>{o.position.set(x,y,z);o.scale.setScalar(s);o.rotation.y=ry;fg.add(o);o.userData.tick&&ticks.push(o.userData.tick);return o};
+  const bd=(x,z)=>fg.add(P(bx(2.2,.5,3.2),wood(),x,.25,z),P(bx(2,.2,3),M(0x6a6a70),x,.6,z));
+  const tb=(x,z,w=3,d=1.6)=>{fg.add(P(bx(w,.12,d),wood(),x,.9,z));[-1,1].forEach(a=>[-1,1].forEach(b=>fg.add(P(bx(.2,.9,.2),wood(),x+a*(w/2-.15),.45,z+b*(d/2-.15)))))};
+  const sf=(x,z,n)=>{for(let i=0;i<n;i++)fg.add(P(bx(.7,2.6,2),wood(),x,1.3,z+i*2.1),P(bx(.5,.3,1.8),M([0x5a1a1a,0x1a3a4a,0x3a3a1a][i%3]),x,1.9,z+i*2.1))};
+  const lamp=(x,z)=>fg.add(P(sp(.12,8),BM(0xffc070),x,2.7,z),P(cy(.02,.02,.5,4),dark(),x,2.95,z));
+  const ring=(x,z)=>{const a=P(new T.RingGeometry(3,3.3,36),BM(0xaa0000),x,.03,z),b=P(new T.RingGeometry(1.4,1.6,5),BM(0x880000),x,.04,z);a.rotation.x=b.rotation.x=-PI/2;fg.add(a,b);const l=new T.PointLight(0xff2200,2,14);l.position.set(x,2.4,z);fg.add(l);ticks.push(t=>{l.intensity=1.6+Math.sin(t*9)*.4})};
+  for(let x=3;x<=31;x+=5)lamp(x,24);for(let z=3;z<=18;z+=5)lamp(36,z);
+  [4,10,16].forEach(z=>at(mkPortrait(),37.7,z,.8,-PI/2));
+  if(f==0){at(mkDoor(),6,.2,.7);at(mkChair(),9,9,.8,-.6);tb(3,3,2,2);sf(22.6,1.4,5);at(mkCandelabra(),28,5,.8);at(mkPortrait(),33.7,5.5,1,-PI/2,.4);
+   fg.add(P(bx(6,.9,1),M(0x2e3236),17,.45,1),P(bx(1.4,.9,1.4),M(0x2e3236),20.5,.45,5));
+   bd(2,19.5);at(mkDoll(),2,20.6,.6,0,.7);at(mkChest(),9.5,13.2,.8);tb(17,17,4,1.8);at(mkKey(0),16.5,17,.35,0,.95);at(mkLantern(),19.5,20,.9);
+   ring(28,17);at(mkGhost(1),28,17,.9,PI);at(mkSkull(),25,14,.6);at(mkSkull(),31.5,19.5,.5,1);at(mkGhost(2),32,24,.9,-PI/2)}
+  if(f==1){bd(3,4);at(mkChest(),10,2,.8);bd(15,3);at(mkDoll(),15,3.8,.6,0,.7);tb(28,6,4,2);at(mkKey(1),28,6,.35,0,.95);at(mkCandelabra(1),24,2,.8);
+   at(mkSkull(),17,10,.5);bd(3,18);at(mkLantern(),9,14,.8);[15,19].forEach(x=>at(mkPortrait(),x,12.4,.9,0));at(mkGhost(0),17,18,.9);
+   for(let i=0;i<4;i++)fg.add(P(bx(7,.5,.6),wood(),28,.25,14.5+i*1.7));at(mkCandelabra(1),28,13.2,.8);at(mkGhost(1),2,24,.9,PI/2)}
+  if(f==2){[0,1,2].forEach(i=>at(mkChest(),2.5+i*2.4,10.5,.7));fg.add(P(bx(2,1.4,2),wood(),9,.7,3));for(let i=0;i<5;i++)at(mkDoll(),13+i*1.7,4,.6,PI+.2*i);
+   at(mkGhost(2),28,6,.9,PI/2);at(mkSkull(),24,2,.5);at(mkSkull(),32,10,.5,2);at(mkChair(),4,16,.8,.6);tb(8,20,3,1.6);tb(17,17,4,1.8);at(mkKey(2),17,17,.35,0,.95);
+   at(mkChest(),20.5,14,.8);at(mkLantern(),14,20,.8);ring(28,17);at(mkGhost(1),28,17,.9,PI);[24,32].forEach(x=>at(mkCandelabra(1),x,14,.7))}
+  const wd=(x,z,ry)=>at(mkWardrobe(),x,z,1,ry),sofa=(x,z,ry)=>at(mkSofa(),x,z,1,ry),br=(x,z)=>at(mkBarrel(),x,z),bt=(x,z)=>at(mkBattery(),x,z,.8),clk=(x,z,ry)=>at(mkClock(),x,z,1,ry),mr=(x,z,ry=0)=>at(mkMirror(),x,z,.9,ry),tv=(x,z,ry)=>at(mkTV(),x,z,.8,ry),am=(x,z,y=.1)=>at(mkAmulet(),x,z,.6,0,y),cb=(x,z,s=1)=>at(mkCauldron(),x,z,s),cr=(x,z)=>at(mkCrib(),x,z,.9);
+  if(f==0){clk(.8,2.5,PI/2);mr(9.5,.4);sofa(3,11.3,PI);at(mkPiano(),11.2,6,1,-PI/2);br(1,10);tv(1.2,6,PI/2);bt(4,6);br(2.3,1);
+   br(13,1);br(14.2,1.3);cb(20,2.5);bt(18,5);sofa(29,10.7,PI);tb(30,3,3,1.6);am(30,3,.95);clk(25,11.6,PI);br(13,11);bt(20,10);
+   wd(.9,14.8,PI/2);cr(8,19);mr(10,12.4);bt(6,17);wd(21.3,15,-PI/2);clk(12.7,20.5,PI/2);am(14,14);
+   br(23,13);cb(25,20.5);at(mkCross(),33,15);bt(26,21.3);br(1,25);br(2.2,25.1);clk(10,22.4,0);mr(22,22.4);bt(24,24);cb(14.5,24.8,.7);
+   br(35,2);br(35.1,3.2);clk(37.6,14,-PI/2);am(36,10)}
+  if(f==1){wd(.9,8.5,PI/2);mr(8,.4);sofa(9,11.3,PI);tv(11.3,6,-PI/2);cr(20,3);at(mkDoll(),20,6,.5);bt(18,6.5);
+   sf(33.4,1.4,5);clk(30.5,.7,0);am(27,6,.95);mr(20,8.4);br(13,11);bt(14.5,10);
+   wd(.9,13.8,PI/2);sofa(9,20.8,PI);tv(11.3,16,-PI/2);mr(2.5,12.4);[14,18].forEach(z=>mr(21.6,z,-PI/2));at(mkBathtub(),13.8,19.5,.9,PI/2);clk(21.5,20.5,-PI/2);
+   at(mkCross(),28,20.8,1.3);at(mkPiano(),33.1,17,1,-PI/2);am(24.5,15);bt(31,21);br(32,25);br(33,24.3);tv(20,22.7,0);clk(12,22.4,0);mr(24,22.4);bt(8,24);bt(36,12)}
+  if(f==2){for(let i=0;i<5;i++)fg.add(P(bx(1,1,1),wood(),1+(i%3)*1.2,.5+(i>2?1:0),1+((i*7)%4)*.5));
+   br(1,5);br(2.2,5.1);wd(.9,8,PI/2);mr(6,.4);bt(5,6);am(7,5);cr(20,6);bd(14,6.3);tv(21.3,2,-PI/2);bt(17,7);
+   at(mkBell(),30,3,.8);at(mkCross(),24,9);at(mkPiano(),33.1,8,1,-PI/2);br(23,11);br(13,9);br(14.2,9.4);mr(20,8.4);bt(20,10);
+   wd(.9,19,PI/2);sofa(10,12.9,0);cr(3,20.5);clk(11.4,17,-PI/2);cb(13.5,13.5);at(mkBathtub(),19.5,20.5,.9,0);mr(15,12.4);am(18.4,17,.95);
+   at(mkCross(),24,20.5);at(mkCross(),32,20.5);cb(28,20.8);bt(23,21);br(2,25);br(33,25);tv(15,22.7,0);mr(10,22.4);bt(12,24);clk(37.6,6,-PI/2)}
+ });
+ out.userData.tick=t=>ticks.forEach(f=>f(t));return out}
 
-const way=[new THREE.Vector3(5,0,-13),new THREE.Vector3(8,0,-7),new THREE.Vector3(4,0,-2),new THREE.Vector3(-5,0,-5),new THREE.Vector3(-7,0,-13)];let wp=0,state='patrol',powered=false,started=false,done=false,flash=true,battery=100,yaw=0,pitch=0,joy={x:0,y:0},look=null,msgTime=0;
+
+// ===== MAP BARU: RUMAH HANTU 3 LANTAI =====
+const mapRoot=mkMap(0);
+mapRoot.position.set(-17,0,-13);
+scene.add(mapRoot);
+const FLOOR_STEP=6.6;
+let activeFloor=0;
+function addInteractable(w,h,d,x,y,z,material){
+  const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+  o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o;
+}
+const panel=addInteractable(.7,1,.18,-1.5,1.2,4,mat(0x26363a,.45,.55));
+const panelLamp=new THREE.PointLight(0xb51e18,1.4,5);panelLamp.position.set(-1.5,2,4);scene.add(panelLamp);
+const radio=addInteractable(.8,.45,.5,2,1.05,4,mat(0x26343b,.4,.65));
+const radioGlow=new THREE.PointLight(0x3b8294,1.1,5);radioGlow.position.set(2,1.7,4);scene.add(radioGlow);
+const door=mkDoor();door.position.set(0,0,-1);door.scale.setScalar(.85);scene.add(door);
+const stairs=addInteractable(1.1,2.6,.35,18.8,1.3,10,mat(0x263e43,.35,.6));
+const stairGlow=new THREE.PointLight(0x69b9d0,1.8,7);stairGlow.position.set(18.8,2.3,10);scene.add(stairGlow);
+const enemy=mkGhost(2);scene.add(enemy);enemy.position.set(11,0,4);
+const way=[new THREE.Vector3(11,0,4),new THREE.Vector3(5,0,1),new THREE.Vector3(-5,0,-3),new THREE.Vector3(-11,0,4),new THREE.Vector3(-4,0,9)];let wp=0,state='patrol',powered=false,started=false,done=false,flash=true,battery=100,yaw=0,pitch=0,joy={x:0,y:0},look=null,msgTime=0;
 const $=id=>document.getElementById(id);function say(t,d=2600){$('msg').textContent=t;$('msg').style.opacity=1;msgTime=d}function objective(t){$('obj').textContent=t}
 function end(t){done=true;$('endText').textContent=t;$('ending').style.display='flex'}
-function interact(){if(!started||done)return;const dir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);const ray=new THREE.Raycaster(camera.position,dir,0,3.2);const hits=ray.intersectObjects([panel,radio,door],false);if(!hits.length)return;const o=hits[0].object;
+function interact(){if(!started||done)return;const dir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);const ray=new THREE.Raycaster(camera.position,dir,0,3.2);const hits=ray.intersectObjects([panel,radio,door,stairs],false);if(!hits.length)return;const o=hits[0].object;
+if(o===stairs){activeFloor=(activeFloor+1)%3;camera.position.y=1.65+activeFloor*FLOOR_STEP;enemy.position.y=activeFloor*FLOOR_STEP;say('Kamu berpindah ke Lantai '+(activeFloor+1)+'.');objective('Jelajahi rumah dan cari jalan keluar.');return}
 if(o===panel&&!powered){powered=true;red.intensity=.25;objective('Ikuti sinyal radio ke ruang transmisi.');say('Panel aktif. Sebuah sinyal mulai terdengar.')}
 else if(o===radio&&!powered)say('Radio belum mendapat daya.');
 else if(o===radio&&powered){say('TRANSMISI: "Kau terlambat... aku sudah di belakangmu."');objective('Temukan pintu ruang transmisi di ujung lorong.');state='hunt'}
 else if(o===door&&!powered)say('Pintu terkunci. Cari panel listrik.');
 else if(o===door&&powered)end('Kau mencapai ruang transmisi. Namun sinyal itu masih mengudara. — DEMO SELESAI')}
-function move(dx,dz,dt){const f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const v=f.multiplyScalar(dz).add(r.multiplyScalar(dx));if(v.lengthSq()>1)v.normalize();camera.position.x=THREE.MathUtils.clamp(camera.position.x+v.x*3.1*dt,-10.8,10.8);camera.position.z=THREE.MathUtils.clamp(camera.position.z+v.z*3.1*dt,-16.8,10.8)}
+function move(dx,dz,dt){const f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const v=f.multiplyScalar(dz).add(r.multiplyScalar(dx));if(v.lengthSq()>1)v.normalize();camera.position.x=THREE.MathUtils.clamp(camera.position.x+v.x*3.1*dt,-15.5,19.5);camera.position.z=THREE.MathUtils.clamp(camera.position.z+v.z*3.1*dt,-11.5,11.5)}
 function enemyTick(dt){if(!started||done)return;const d=enemy.position.distanceTo(camera.position),forward=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion),to=enemy.position.clone().sub(camera.position).normalize(),sees=forward.dot(to)>.72&&d<11;if(powered&&(sees||d<4.2))state='hunt';
 if(state==='hunt'){const v=camera.position.clone().sub(enemy.position);v.y=0;v.normalize();enemy.position.addScaledVector(v,1.05*dt);enemy.lookAt(camera.position.x,0,camera.position.z);if(d<1.15)end('Entitas menemukanmu. Sinyal berhenti. — COBA LAGI')}
 else{const dest=way[wp],v=dest.clone().sub(enemy.position);v.y=0;if(v.length()<.45)wp=(wp+1)%way.length;else{v.normalize();enemy.position.addScaledVector(v,.55*dt);enemy.lookAt(dest)}if(d<7&&Math.random()<.001)say('Kau mendengar sesuatu bergerak di lorong...',1800)}
-enemy.position.x=THREE.MathUtils.clamp(enemy.position.x,-10,10);enemy.position.z=THREE.MathUtils.clamp(enemy.position.z,-16,10)}
+enemy.position.x=THREE.MathUtils.clamp(enemy.position.x,-15,19);enemy.position.z=THREE.MathUtils.clamp(enemy.position.z,-11,11)}
 let keys={};addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE')interact();if(e.code==='KeyF')toggle()});addEventListener('keyup',e=>keys[e.code]=false);
 function toggle(){if(battery<=0){flash=false;lamp.visible=false;say('Baterai senter habis.');return}flash=!flash;lamp.visible=flash} $('light').addEventListener('click',e=>{e.preventDefault();toggle()});$('use').addEventListener('click',e=>{e.preventDefault();interact()});
 const joyEl=$('joy'),knob=$('knob');function setJoy(e){const r=joyEl.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/42,y=(e.clientY-r.top-r.height/2)/42,l=Math.hypot(x,y),s=Math.max(1,l);joy.x=x/s;joy.y=y/s;knob.style.transform='translate('+joy.x*30+'px,'+joy.y*30+'px)'}
 joyEl.addEventListener('pointerdown',e=>{joyEl.setPointerCapture(e.pointerId);setJoy(e)});joyEl.addEventListener('pointermove',e=>{if(e.buttons)setJoy(e)});function resetJoy(){joy={x:0,y:0};knob.style.transform=''}joyEl.addEventListener('pointerup',resetJoy);joyEl.addEventListener('pointercancel',resetJoy);
 const lookEl=$('look');lookEl.addEventListener('pointerdown',e=>{look={x:e.clientX,y:e.clientY,id:e.pointerId};lookEl.setPointerCapture(e.pointerId)});lookEl.addEventListener('pointermove',e=>{if(!look||look.id!==e.pointerId)return;yaw-=(e.clientX-look.x)*.004;pitch=THREE.MathUtils.clamp(pitch-(e.clientY-look.y)*.003,-1.15,1.15);look.x=e.clientX;look.y=e.clientY});lookEl.addEventListener('pointerup',()=>look=null);lookEl.addEventListener('pointercancel',()=>look=null);
 let locked=false;renderer.domElement.addEventListener('click',()=>{if(started&&matchMedia('(pointer:fine)').matches&&!document.pointerLockElement)renderer.domElement.requestPointerLock?.()});document.addEventListener('mousemove',e=>{if(document.pointerLockElement){yaw-=e.movementX*.002;pitch=THREE.MathUtils.clamp(pitch-e.movementY*.002,-1.15,1.15)}});
-$('start').addEventListener('click',()=>{$('menu').style.display='none';started=true;say('Gunakan senter. Cari panel listrik di ruang kontrol.');if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.()});
-let last=performance.now();function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-last)/1000,.04);last=now;if(started&&!done){let dx=(keys.KeyD?1:0)-(keys.KeyA?1:0),dz=(keys.KeyS?1:0)-(keys.KeyW?1:0);dx+=joy.x;dz-=joy.y;move(dx,dz,dt);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;aim.position.copy(camera.position).add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(14));if(flash){battery=Math.max(0,battery-dt*.16);if(!battery)lamp.visible=false}$('pct').textContent=Math.floor(battery)+'%';$('fill').style.width=battery+'%';const dir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion),ray=new THREE.Raycaster(camera.position,dir,0,3.2),hit=ray.intersectObjects([panel,radio,door],false).length;$('prompt').style.opacity=hit?'1':'0';$('prompt').textContent=hit?'[ E / USE ] INTERACT':'';enemyTick(dt);assetTicks.forEach(t=>t(now/1000));if(msgTime>0){msgTime-=dt*1000;if(msgTime<=0)$('msg').style.opacity=0}}renderer.render(scene,camera)}
+$('start').addEventListener('click',()=>{$('menu').style.display='none';started=true;say('Gunakan senter. Cari panel listrik di lantai pertama.');if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.()});
+let last=performance.now();function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-last)/1000,.04);last=now;if(started&&!done){let dx=(keys.KeyD?1:0)-(keys.KeyA?1:0),dz=(keys.KeyS?1:0)-(keys.KeyW?1:0);dx+=joy.x;dz-=joy.y;move(dx,dz,dt);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;aim.position.copy(camera.position).add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(14));if(flash){battery=Math.max(0,battery-dt*.16);if(!battery)lamp.visible=false}$('pct').textContent=Math.floor(battery)+'%';$('fill').style.width=battery+'%';const dir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion),ray=new THREE.Raycaster(camera.position,dir,0,3.2),hit=ray.intersectObjects([panel,radio,door,stairs],false).length;$('prompt').style.opacity=hit?'1':'0';$('prompt').textContent=hit?'[ E / USE ] INTERACT':'';enemyTick(dt);mapRoot.userData.tick&&mapRoot.userData.tick(now/1000);enemy.userData.tick&&enemy.userData.tick(now/1000);if(msgTime>0){msgTime-=dt*1000;if(msgTime<=0)$('msg').style.opacity=0}}renderer.render(scene,camera)}
 requestAnimationFrame(loop);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
 })();
 </script></body></html>
