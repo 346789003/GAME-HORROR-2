@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#080d12"><meta name="description" content="THE SILENT FREQUENCY — psychological horror by CC DEVELOPER.">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>THE SILENT FREQUENCY | CC DEVELOPER</title>
+<title>THE SILENT FREQUENCY v0.2 | CC DEVELOPER</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05090d;color:#e5f2f5;font-family:system-ui,Arial;touch-action:none}canvas{display:block}
 #game{position:fixed;inset:0}#shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 32%,#000b 100%)}
@@ -31,7 +31,7 @@ button{border:1px solid #b9e3eb;background:#b9e3eb;color:#071016;padding:13px 18
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 </head><body>
 <div id="game"></div><div id="shade"></div>
-<div id="hud"><div id="brand">CC DEVELOPER / PROTOTYPE</div><div id="objective">OBJECTIVE<br><span id="obj">Temukan panel listrik di ruang kontrol.</span></div><div id="battery">FLASHLIGHT <span id="pct">100%</span><div id="bar"><div id="fill"></div></div></div><div id="dot"></div><div id="prompt"></div><div id="msg"></div></div>
+<div id="hud"><div id="brand">CC DEVELOPER / THE SILENT FREQUENCY v0.2</div><div id="objective">OBJECTIVE<br><span id="obj">Temukan panel listrik di ruang kontrol.</span></div><div id="battery">FLASHLIGHT <span id="pct">100%</span><div id="bar"><div id="fill"></div></div></div><div id="dot"></div><div id="prompt"></div><div id="msg"></div></div>
 <div id="touch"><div id="look"></div><div id="joy"><div id="knob"></div></div><button class="act" id="use">USE</button><button class="act" id="light">LIGHT</button></div>
 <div id="menu"><div id="card"><h1>THE SILENT<br>FREQUENCY</h1><div class="sub">A PSYCHOLOGICAL HORROR EXPERIENCE</div><p>Stasiun Frekuensi 09 telah ditutup selama bertahun-tahun. Malam ini, sebuah sinyal memanggilmu kembali.</p><p style="font-size:11px;color:#8faab1">Android: joystick kiri untuk bergerak, geser sisi kanan untuk melihat. PC: WASD + mouse, E untuk interaksi, F untuk senter.</p><button id="start">MULAI EKSPLORASI</button></div></div>
 <div id="ending"><div><h1>SIGNAL LOST</h1><p id="endText">Demo selesai.</p><button onclick="location.reload()">ULANGI</button></div></div>
@@ -52,6 +52,7 @@ const P=(g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);return
 const bx=(w,h,d)=>new T.BoxGeometry(w,h,d),cy=(a,b,h,s=10,op)=>new T.CylinderGeometry(a,b,h,s,1,op),sp=(r,s=12)=>new T.SphereGeometry(r,s,Math.max(6,s-4));
 const G=()=>new T.Group();
 const wood=()=>M(0x3a2517),AS_dark=()=>M(0x1a1410),gold=()=>M(0xb08d3c,{metalness:.8,roughness:.4});
+const W_=()=>M(0xe8e5d8),K_=()=>M(0x111111);
 function flame(x,y,z,s=1){const f=P(sp(.07*s,8),BM(0xffb040),x,y,z);f.scale.set(.7,1.6,.7);return f}
 function mkKey(v){const g=G(),m=M([0xb08d3c,0xcfd6dc,0x9a1010][v],{metalness:.85,roughness:.35});
  const ring=P(new T.TorusGeometry(.17,.05,6,12),m,0,1,0),collar=P(new T.TorusGeometry(.1,.05,6,10),m,0,.5,0);collar.rotation.x=PI/2;
@@ -238,12 +239,12 @@ if(state==='hunt'){const v=camera.position.clone().sub(enemy.position);v.y=0;v.n
 else{const dest=way[wp],v=dest.clone().sub(enemy.position);v.y=0;if(v.length()<.45)wp=(wp+1)%way.length;else{v.normalize();enemy.position.addScaledVector(v,.55*dt);enemy.lookAt(dest)}if(d<7&&Math.random()<.001)say('Kau mendengar sesuatu bergerak di lorong...',1800)}
 enemy.position.x=THREE.MathUtils.clamp(enemy.position.x,-10,10);enemy.position.z=THREE.MathUtils.clamp(enemy.position.z,-16,10)}
 let keys={};addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE')interact();if(e.code==='KeyF')toggle()});addEventListener('keyup',e=>keys[e.code]=false);
-function toggle(){flash=!flash;lamp.visible=flash} $('light').onclick=toggle;$('use').onclick=interact;
+function toggle(){if(battery<=0){flash=false;lamp.visible=false;say('Baterai senter habis.');return}flash=!flash;lamp.visible=flash} $('light').addEventListener('click',e=>{e.preventDefault();toggle()});$('use').addEventListener('click',e=>{e.preventDefault();interact()});
 const joyEl=$('joy'),knob=$('knob');function setJoy(e){const r=joyEl.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/42,y=(e.clientY-r.top-r.height/2)/42,l=Math.hypot(x,y),s=Math.max(1,l);joy.x=x/s;joy.y=y/s;knob.style.transform='translate('+joy.x*30+'px,'+joy.y*30+'px)'}
 joyEl.addEventListener('pointerdown',e=>{joyEl.setPointerCapture(e.pointerId);setJoy(e)});joyEl.addEventListener('pointermove',e=>{if(e.buttons)setJoy(e)});function resetJoy(){joy={x:0,y:0};knob.style.transform=''}joyEl.addEventListener('pointerup',resetJoy);joyEl.addEventListener('pointercancel',resetJoy);
 const lookEl=$('look');lookEl.addEventListener('pointerdown',e=>{look={x:e.clientX,y:e.clientY,id:e.pointerId};lookEl.setPointerCapture(e.pointerId)});lookEl.addEventListener('pointermove',e=>{if(!look||look.id!==e.pointerId)return;yaw-=(e.clientX-look.x)*.004;pitch=THREE.MathUtils.clamp(pitch-(e.clientY-look.y)*.003,-1.15,1.15);look.x=e.clientX;look.y=e.clientY});lookEl.addEventListener('pointerup',()=>look=null);lookEl.addEventListener('pointercancel',()=>look=null);
 let locked=false;renderer.domElement.addEventListener('click',()=>{if(started&&matchMedia('(pointer:fine)').matches&&!document.pointerLockElement)renderer.domElement.requestPointerLock?.()});document.addEventListener('mousemove',e=>{if(document.pointerLockElement){yaw-=e.movementX*.002;pitch=THREE.MathUtils.clamp(pitch-e.movementY*.002,-1.15,1.15)}});
-$('start').onclick=()=>{$('menu').style.display='none';started=true;say('Gunakan senter. Cari panel listrik di ruang kontrol.');if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.()};
+$('start').addEventListener('click',()=>{$('menu').style.display='none';started=true;say('Gunakan senter. Cari panel listrik di ruang kontrol.');if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.()});
 let last=performance.now();function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-last)/1000,.04);last=now;if(started&&!done){let dx=(keys.KeyD?1:0)-(keys.KeyA?1:0),dz=(keys.KeyS?1:0)-(keys.KeyW?1:0);dx+=joy.x;dz-=joy.y;move(dx,dz,dt);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;aim.position.copy(camera.position).add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(14));if(flash){battery=Math.max(0,battery-dt*.16);if(!battery)lamp.visible=false}$('pct').textContent=Math.floor(battery)+'%';$('fill').style.width=battery+'%';const dir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion),ray=new THREE.Raycaster(camera.position,dir,0,3.2),hit=ray.intersectObjects([panel,radio,door],false).length;$('prompt').style.opacity=hit?'1':'0';$('prompt').textContent=hit?'[ E / USE ] INTERACT':'';enemyTick(dt);assetTicks.forEach(t=>t(now/1000));if(msgTime>0){msgTime-=dt*1000;if(msgTime<=0)$('msg').style.opacity=0}}renderer.render(scene,camera)}
 requestAnimationFrame(loop);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
 })();
